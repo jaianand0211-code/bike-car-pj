@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoElite - Premium Second-Hand Vehicles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1b1b1d;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: #fcf8fa;
+            border-bottom: 1px solid rgba(198, 198, 205, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: -0.6px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #555f70;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #000;
+        }
+
+        .nav a.active {
+            color: #000;
+            font-weight: 700;
+            border-bottom: 2px solid #000;
+            padding-bottom: 6px;
+        }
+
+        .header-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .header-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(90deg, #fcf8fa 0%, #fcf8fa 100%);
+            padding: 48px 24px 96px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1280 675.48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect x="0" y="0" height="100%" width="100%" fill="url(%23grad)" opacity="1"/><defs><radialGradient id="grad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="10" gradientTransform="matrix(181.02 0 0 95.527 1280 0)"><stop stop-color="rgba(220,226,247,1)" offset="0"/><stop stop-color="rgba(220,226,247,0)" offset="1"/></radialGradient></defs></svg>');
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-left h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 52.8px;
+            color: #000;
+            margin-bottom: 16px;
+            letter-spacing: -0.96px;
+        }
+
+        .hero-left p {
+            font-size: 18px;
+            color: #555f70;
+            line-height: 28px;
+            margin-bottom: 32px;
+            max-width: 576px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 16.5px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #000;
+            border: 1px solid #76777d;
+            padding: 17px 33px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #45464c;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .feature-icon {
+            width: 15px;
+            height: 15px;
+            background: #4ade80;
+            border-radius: 2px;
+        }
+
+        .hero-right {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 16px;
+            box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .search-card {
+            position: absolute;
+            bottom: 47px;
+            left: -48px;
+            background: white;
+            border: 1px solid #f0edee;
+            border-radius: 12px;
+            padding: 25px;
+            width: 420px;
+            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .search-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000;
+        }
+
+        .search-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #c6c6cd;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1b1b1d;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .search-input.active {
+            border: 1px solid #000;
+            background: white;
+        }
+
+        .search-select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #c6c6cd;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1b1b1d;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: white;
+            cursor: pointer;
+        }
+
+        .search-btn {
+            background: #000;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #333;
+        }
+
+        /* Trust Stats Section */
+        .trust-stats {
+            background: white;
+            border-top: 1px solid rgba(198, 198, 205, 0.3);
+            border-bottom: 1px solid rgba(198, 198, 205, 0.3);
+            padding: 80px 24px;
+        }
+
+        .trust-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .trust-title {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            line-height: 38px;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 30px;
+            height: 30px;
+            margin: 0 auto 8px;
+            background: #f97316;
+            border-radius: 4px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 8px;
+            line-height: 38px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #555f70;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            line-height: 20px;
+        }
+
+        /* Popular Picks Section */
+        .popular-picks {
+            background: white;
+            padding: 80px 24px;
+        }
+
+        .popular-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 38px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #555f70;
+            line-height: 24px;
+        }
+
+        .view-all {
+            color: #f97316;
+            font-size: 16px;
+            font-weight: 400;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #c6c6cd;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 224px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(220, 252, 231, 0.9);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #166534;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            backdrop-filter: blur(2px);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            line-height: 28px;
+        }
+
+        .card-price {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 32px;
+        }
+
+        .card-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 12px;
+            padding-top: 17px;
+            border-top: 1px solid rgba(198, 198, 205, 0.3);
+        }
+
+        .spec {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #555f70;
+        }
+
+        /* ₹1 Offer Section */
+        .offer-section {
+            background: #000;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-section::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 100%;
+            height: 140%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .offer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .offer-left h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            line-height: 38px;
+        }
+
+        .offer-left p {
+            font-size: 18px;
+            color: #bdc7db;
+            line-height: 28px;
+            margin-bottom: 16px;
+        }
+
+        .offer-badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.2);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            color: #f97316;
+            padding: 5px 13px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 16px;
+        }
+
+        .offer-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .offer-feature {
+            display: flex;
+            gap: 16px;
+        }
+
+        .offer-icon {
+            width: 32px;
+            height: 43px;
+            flex-shrink: 0;
+        }
+
+        .offer-feature h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .offer-feature p {
+            font-size: 14px;
+            color: #bdc7db;
+            line-height: 20px;
+            margin: 0;
+        }
+
+        .offer-card {
+            background: rgba(229, 226, 227, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 33px;
+            backdrop-filter: blur(6px);
+            text-align: center;
+        }
+
+        .offer-amount {
+            font-size: 60px;
+            font-weight: 700;
+            color: #f97316;
+            margin-bottom: 8px;
+            line-height: 60px;
+        }
+
+        .offer-label {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 16px;
+        }
+
+        .offer-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        .offer-btn:hover {
+            opacity: 0.9;
+        }
+
+        .offer-disclaimer {
+            font-size: 14px;
+            color: #bdc7db;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        /* Form Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 28px;
+            font-weight: 700;
+            color: #999;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .modal-close:hover {
+            color: #000;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            margin-top: 16px;
+            color: #000;
+            clear: both;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c6c6cd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #f97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+
+        .form-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            margin-top: 16px;
+        }
+
+        .form-btn:hover {
+            opacity: 0.9;
+        }
+
+        .form-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .form-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .form-message.show {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: #e5e2e3;
+            border-top: 1px solid #c6c6cd;
+            padding: 80px 24px 24px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #000;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: #45464c;
+            line-height: 20px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a,
+        .footer-label {
+            font-size: 14px;
+            color: #45464c;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .footer-links a:hover {
+            color: #f97316;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 20px;
+            height: 20px;
+            background: #000;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #f97316;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(198, 198, 205, 0.5);
+            padding-top: 25px;
+            text-align: center;
+            font-size: 14px;
+            color: #45464c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-left h1 {
+                font-size: 32px;
+                line-height: 38.4px;
+            }
+
+            .search-card {
+                position: static;
+                width: 100%;
+                margin-top: 24px;
+            }
+
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .modal-content {
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">MotoElite</div>
+            <nav class="nav">
+                <a href="#" class="active">Home</a>
+                <a href="#">Cars</a>
+                <a href="#">Bikes</a>
+                <a href="#">How It Works</a>
+                <a href="#">Reviews</a>
+                <a href="#">FAQ</a>
+            </nav>
+            <button class="header-btn" onclick="openFormModal()">Talk to Us</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-left">
+                <h1>Your Next Car or Bike Could Be Closer Than You Think.</h1>
+                <p>Find quality second-hand cars and bikes at prices that make sense. Browse verified vehicles, compare your options and buy with confidence.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Browse Vehicles</button>
+                    <button class="btn-secondary" onclick="openFormModal()">Get a Call Back</button>
+                </div>
+                <div class="hero-features">
+                    <div class="feature">
+                        <div class="feature-icon"></div>
+                        QUALITY CHECKED
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"></div>
+                        TRANSPARENT PRICING
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"></div>
+                        EASY PAPERWORK
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-image">
+                    <img src="https://www.figma.com/api/mcp/asset/d9e53961-c4a3-418c-bbba-099e8dfcfb27.png" alt="Premium Car">
+                </div>
+                <div class="search-card">
+                    <h3>Quick Search</h3>
+                    <div class="search-inputs">
+                        <div class="input-group">
+                            <input type="text" class="search-input active" value="Cars" readonly>
+                            <input type="text" class="search-input" placeholder="Bikes">
+                        </div>
+                        <select class="search-select">
+                            <option>Select Budget</option>
+                            <option>Under 5 Lakh</option>
+                            <option>5-10 Lakh</option>
+                            <option>10-20 Lakh</option>
+                            <option>20+ Lakh</option>
+                        </select>
+                        <select class="search-select">
+                            <option>Select City</option>
+                            <option>Chennai</option>
+                            <option>Bengaluru</option>
+                            <option>Mumbai</option>
+                            <option>Delhi</option>
+                            <option>Hyderabad</option>
+                        </select>
+                        <button class="search-btn">Search Vehicles</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Stats -->
+    <section class="trust-stats">
+        <div class="trust-container">
+            <h2 class="trust-title">Why Thousands of Buyers Choose Us</h2>
+            <div class="trust-grid">
+                <div class="stat-box">
+                    <div class="stat-icon"></div>
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Vehicles Sold</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"></div>
+                    <div class="stat-number">4,500+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"></div>
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Quality Checks</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"></div>
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Picks -->
+    <section class="popular-picks">
+        <div class="popular-container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Popular Picks</h2>
+                    <p class="section-subtitle">Hand-picked, fully inspected vehicles ready for you.</p>
+                </div>
+                <a href="#" class="view-all">View All →</a>
+            </div>
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div style="position: relative;">
+                        <img src="https://www.figma.com/api/mcp/asset/debb0c97-9552-4365-b733-818a3ab8e317.png" alt="2022 Hyundai Creta" class="card-image">
+                        <div class="card-badge">✓ Verified</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">2022 Hyundai Creta</h3>
+                        <div class="card-price">₹12.45 Lakh</div>
+                        <div class="card-specs">
+                            <div class="spec">📍 32,000 km</div>
+                            <div class="spec">⛽ Petrol</div>
+                            <div class="spec">⚙️ Automatic</div>
+                            <div class="spec">📍 Chennai</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div style="position: relative;">
+                        <img src="https://www.figma.com/api/mcp/asset/c38ddf5e-0b44-4aba-9d2c-8a75191da7ed.png" alt="2021 Royal Enfield Classic" class="card-image">
+                        <div class="card-badge">✓ Verified</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">2021 Royal Enfield Classic</h3>
+                        <div class="card-price">₹1.85 Lakh</div>
+                        <div class="card-specs">
+                            <div class="spec">📍 12,500 km</div>
+                            <div class="spec">⛽ Petrol</div>
+                            <div class="spec">⚙️ Manual</div>
+                            <div class="spec">📍 Bengaluru</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div style="position: relative;">
+                        <img src="https://www.figma.com/api/mcp/asset/2f9f8a51-15e7-4c95-b01a-298aae241b18.png" alt="2020 Maruti Suzuki Swift" class="card-image">
+                        <div class="card-badge">✓ Verified</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">2020 Maruti Suzuki Swift</h3>
+                        <div class="card-price">₹6.20 Lakh</div>
+                        <div class="card-specs">
+                            <div class="spec">📍 45,000 km</div>
+                            <div class="spec">⛽ Petrol</div>
+                            <div class="spec">⚙️ Manual</div>
+                            <div class="spec">📍 Hyderabad</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ₹1 Offer Section -->
+    <section class="offer-section">
+        <div class="offer-container">
+            <div class="offer-left">
+                <div class="offer-badge">LIMITED TIME</div>
+                <h2>Start With Just ₹1</h2>
+                <p>Don't let your dream vehicle slip away. Reserve any car or bike immediately with a token amount of just ₹1. Fully refundable if you change your mind after inspection.</p>
+                <div class="offer-features">
+                    <div class="offer-feature">
+                        <img src="https://www.figma.com/api/mcp/asset/d0d9772b-3307-4aab-be3f-cc35239da905.svg" alt="" class="offer-icon">
+                        <div>
+                            <h4>Secure payment</h4>
+                            <p>Your ₹1 is held securely and ensures the vehicle is taken off the market.</p>
+                        </div>
+                    </div>
+                    <div class="offer-feature">
+                        <img src="https://www.figma.com/api/mcp/asset/4ece9eff-12c2-4711-989d-82787194f344.svg" alt="" class="offer-icon">
+                        <div>
+                            <h4>Clear next steps</h4>
+                            <p>We contact you within 2 hours to schedule a test drive or inspection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-amount">₹1</div>
+                <div class="offer-label">Token Reservation</div>
+                <a href="https://payments.cashfree.com/forms/getaudit" class="offer-btn" style="display: block; color: white; text-decoration: none;">Pay ₹1 & Continue</a>
+                <div class="offer-disclaimer">100% Refundable • No Hidden Charges</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-col">
+                    <h3>MotoElite</h3>
+                    <p>Engineering Trust in Every Drive. Premium second-hand vehicles for the discerning buyer.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"></a>
+                        <a href="#" title="Twitter"></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-label">Vehicles</div>
+                    <div class="footer-links">
+                        <a href="#">Used Cars</a>
+                        <a href="#">Used Bikes</a>
+                        <a href="#">Premium Collection</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-label">Legal</div>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-label">Support</div>
+                    <div class="footer-links">
+                        <a href="#">Contact Support</a>
+                        <a href="#">FAQ</a>
+                        <a href="#">Careers</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2024 MotoElite India. Engineering Trust in Every Drive.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Form Modal -->
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeFormModal()">&times;</button>
+            <h2 class="modal-title">Free Audit for ₹1</h2>
+            <form id="auditForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                </div>
+                <button type="submit" class="form-btn">Submit & Get Free Audit</button>
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxIxK4llC7ggYPxnxEdVZTvXlmwn6xrynGkW_j7maTq1Kiqkl3to5N08vnIibx5NXLsXA/exec';
+
+        function openFormModal() {
+            document.getElementById('formModal').classList.add('show');
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').classList.remove('show');
+            document.getElementById('auditForm').reset();
+            document.getElementById('formMessage').classList.remove('show', 'success', 'error');
+        }
+
+        function showSuccess() {
+            const msg = document.getElementById('formMessage');
+            msg.textContent = '✓ Thank you! We\'ll contact you shortly.';
+            msg.classList.add('show', 'success');
+            msg.classList.remove('error');
+            setTimeout(() => {
+                closeFormModal();
+            }, 2000);
+        }
+
+        function showError() {
+            const msg = document.getElementById('formMessage');
+            msg.textContent = '✗ Something went wrong. Please try again.';
+            msg.classList.add('show', 'error');
+            msg.classList.remove('success');
+        }
+
+        document.getElementById('auditForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!name || !email || !phone) {
+                showError();
+                return;
+            }
+
+            const url = APPS_SCRIPT_URL + '?' + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            });
+
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => showSuccess())
+            .catch(() => showError());
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('formModal');
+            if (e.target === modal) {
+                closeFormModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
